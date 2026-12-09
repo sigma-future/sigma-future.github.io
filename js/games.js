@@ -197,7 +197,7 @@ window.SIGMA_GAMES = [
     ],
     demo: {
       label: "0点迷阵",
-      href: "../sigma-future/zeromaze/index.html",
+      href: "zeromaze/index.html",
     },
     dossier: {
       story: [
