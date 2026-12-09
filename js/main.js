@@ -745,11 +745,26 @@
   const demoSub = doc.getElementById("demoSub");
   const demoFallback = doc.getElementById("demoFallback");
 
+  const stopDemoGame = () => {
+    if (!demoFrame) return;
+    // 关键：把 iframe 导航到 about:blank 会卸载游戏文档，
+    // 游戏里的 JS、计时器和音频都会停止，而不是只把弹层藏起来。
+    demoFrame.src = "about:blank";
+    demoFrame.dataset.current = "";
+    demoFrame.style.opacity = "0";
+  };
+
+  const closeDemo = () => {
+    stopDemoGame();
+    closeOverlay(demoModal);
+  };
+   
   const openDemo = (game) => {
     if (!demoModal || !demoFrame || !game || !game.demo) return;
     if (demoTitle) demoTitle.textContent = `${game.title} · 在线试玩`;
     if (demoSub) demoSub.textContent = `${game.en} / WEB DEMO`;
     if (demoFallback) demoFallback.href = game.demo.href;
+    demoFrame.style.opacity = "";
     if (demoFrame.dataset.current !== game.demo.href) {
       demoFrame.dataset.current = game.demo.href;
       demoModal.classList.remove("has-loaded");
@@ -760,13 +775,14 @@
 
   if (demoFrame && demoModal) {
     demoFrame.addEventListener("load", () => {
+      if (demoFrame.getAttribute("src") === "about:blank") return;
       if (demoFrame.src) demoModal.classList.add("has-loaded");
     });
   }
-  if (demoClose) demoClose.addEventListener("click", () => closeOverlay(demoModal));
+  if (demoClose) demoClose.addEventListener("click", closeDemo);
   if (demoModal) {
     demoModal.addEventListener("click", (e) => {
-      if (e.target === demoModal) closeOverlay(demoModal);
+      if (e.target === demoModal) closeDemo();
     });
   }
 
@@ -820,7 +836,8 @@
     if (top) {
       if (e.key === "Escape") {
         e.preventDefault();
-        closeOverlay(top);
+        if (top === demoModal) closeDemo();
+        else closeOverlay(top);
         return;
       }
       if (top === lightbox) {
