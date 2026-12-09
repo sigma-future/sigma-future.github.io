@@ -138,7 +138,7 @@ window.SIGMA_GAMES = [
       qr: null,
       privacy: {
         label: "《早安，玛德琳》隐私政策",
-        href: "../sigma-future/privacy/madeleine.html",
+        href: "privacy/madeleine.html",
       },
     },
   },
@@ -193,7 +193,7 @@ window.SIGMA_GAMES = [
     vertical: "",
     primary: { label: "立即试玩", action: "demo" },
     links: [
-      //{ label: "原站打开", href: "../sigma-future/zeromaze/index.html" },
+      //{ label: "原站打开", href: "zeromaze/index.html" },
     ],
     demo: {
       label: "0点迷阵",
