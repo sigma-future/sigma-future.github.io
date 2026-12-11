@@ -481,6 +481,22 @@
 .lightbox { z-index: 320; }
 .demo { z-index: 330; }
 
+/* 试玩弹窗：不使用全屏模糊/半透明合成，避免窗口变宽后拖慢游戏和桌面视频 */
+.overlay.demo {
+  background: #05070a;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 试玩弹窗打开时隐藏底层整页，避免页面本身继续参与合成/光栅化 */
+body:has(.overlay.demo.is-open) main,
+body:has(.overlay.demo.is-open) .site-header,
+body:has(.overlay.demo.is-open) .footer,
+body:has(.overlay.demo.is-open) .grain,
+body:has(.overlay.demo.is-open) .scroll-progress {
+  visibility: hidden;
+}
+
 .dossier__panel {
   position: relative;
   display: flex;
@@ -934,3 +950,13 @@
 }
 .is-static .stage.is-entering .stage__inner,
 .is-reduced .stage.is-entering .stage__inner { animation: none !important; }
+
+/* 弹层打开时冻结页面背景装饰动画；弹层关闭后自动恢复 */
+body.is-locked .marquee__track,
+body.is-locked .hero__deco,
+body.is-locked .interlude__moon,
+body.is-locked .hero__scrollcue i,
+body.is-locked .studio__seal::before,
+body.is-locked .studio__seal::after {
+  animation-play-state: paused;
+}
