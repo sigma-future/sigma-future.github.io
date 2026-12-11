@@ -481,24 +481,25 @@
 .lightbox { z-index: 320; }
 .demo { z-index: 330; }
 
-/* 试玩弹窗：不使用全屏模糊/半透明合成，避免窗口变宽后拖慢游戏和桌面视频 */
-.overlay.demo {
+/* 所有全屏弹窗：统一不使用实时全屏模糊，背景改为不透明，避免桌面合成/视频卡顿 */
+.overlay {
   background: #05070a;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
-/* 试玩弹窗打开时隐藏底层整页，避免页面本身继续参与合成/光栅化 */
-body:has(.overlay.demo.is-open) main,
-body:has(.overlay.demo.is-open) .site-header,
-body:has(.overlay.demo.is-open) .footer,
-body:has(.overlay.demo.is-open) .grain,
-body:has(.overlay.demo.is-open) .scroll-progress {
+/* 任意全屏弹窗打开时隐藏底层整页，避免页面本身继续参与合成/光栅化 */
+body:has(.overlay.is-open) main,
+body:has(.overlay.is-open) .site-header,
+body:has(.overlay.is-open) .footer,
+body:has(.overlay.is-open) .grain,
+body:has(.overlay.is-open) .scroll-progress {
   visibility: hidden;
 }
 
-/* demo 叠在完整档案/灯箱上面时，底下的 overlay 也不能继续合成 */
-body:has(.overlay.demo.is-open) .overlay.is-open:not(.demo) {
+/* 弹窗叠弹窗时（demo/灯箱在档案上，或 demo 在灯箱上），底下那层 overlay 也隐藏 */
+body:has(.overlay.demo.is-open) .overlay.is-open:not(.demo),
+body:has(.overlay.lightbox.is-open) .overlay.is-open:not(.lightbox) {
   visibility: hidden;
 }
 
