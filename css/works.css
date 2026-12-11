@@ -497,6 +497,11 @@ body:has(.overlay.demo.is-open) .scroll-progress {
   visibility: hidden;
 }
 
+/* demo 叠在完整档案/灯箱上面时，底下的 overlay 也不能继续合成 */
+body:has(.overlay.demo.is-open) .overlay.is-open:not(.demo) {
+  visibility: hidden;
+}
+
 .dossier__panel {
   position: relative;
   display: flex;
